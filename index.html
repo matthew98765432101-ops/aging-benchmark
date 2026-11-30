@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aging Benchmark</title>
+  <meta name="description" content="Leaderboards for single-cell foundation models and baselines across aging tasks. Prototype site with a simulated submission flow.">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#F7F8FA">
+
+  <!-- Brand icons -->
+  <link rel="icon" type="image/svg+xml" href="assets/brand/aging-benchmark-mark.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/brand/favicon-32.png">
+  <link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
+
+  <!-- Fonts: optional. The stylesheet falls back to system fonts offline. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap">
+
+  <link rel="stylesheet" href="assets/app.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- Top navigation (links are hash routes; app.js marks the active one) -->
+  <header class="topbar" id="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="#/" aria-label="Aging Benchmark home">
+        <img src="assets/brand/aging-benchmark-logo-compact.svg" alt="Aging Benchmark" width="194" height="43">
+      </a>
+      <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="main-nav" aria-label="Menu"><span></span></button>
+      <nav class="nav" id="main-nav" aria-label="Main">
+        <a href="#/" data-nav="home">Home</a>
+        <a href="#/tasks" data-nav="tasks">Tasks</a>
+        <a href="#/leaderboard" data-nav="leaderboard">Leaderboard</a>
+        <a href="#/side-by-side" data-nav="side-by-side">Side-by-side</a>
+        <a href="#/faq" data-nav="faq">FAQ</a>
+        <a href="#/submit" data-nav="submit">Submit</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Page content is rendered here by app.js -->
+  <main id="main" class="container" tabindex="-1">
+    <noscript><p class="empty">This site needs JavaScript to show the leaderboards.</p></noscript>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <img src="assets/brand/aging-benchmark-logo.svg" alt="Aging Benchmark — Biological foundation model evaluation" width="342" height="64">
+        <p>Leaderboards for single-cell foundation models, baselines and task specialists on five aging-related tasks.</p>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="#/leaderboard">Leaderboard</a></li>
+          <li><a href="#/tasks">Tasks</a></li>
+          <li><a href="#/side-by-side">Side-by-side</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Benchmark</h4>
+        <ul>
+          <li><a href="#/faq">Scoring rules and FAQ</a></li>
+          <li><a href="#/submit">Submission (simulated)</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer-meta">
+      <span class="proto-tag">Prototype · submissions are simulated</span>
+      <span id="footer-text">Prototype</span>
+    </div>
+  </footer>
+
+  <!-- Shared floating layers: metric tooltip and toast messages -->
+  <div id="tooltip" class="tooltip" role="tooltip" hidden></div>
+  <div id="toasts" class="toasts" aria-live="polite"></div>
+
+  <!-- Data first (sets window.AB_DATA), then the app. Classic scripts so file:// works. -->
+  <script src="data.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>
